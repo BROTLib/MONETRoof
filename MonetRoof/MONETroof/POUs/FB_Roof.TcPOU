@@ -15,6 +15,10 @@ VAR_INPUT
 	limit_slowdown			: REAL := 5;	// linear slowdown when moving towards limits starting at <x% and >(100-x)%
 	comm					: I_Comm;
 	reset_roof				: BOOL;
+	// FALSE while the safety circuit has cut the drives (E-stop): nothing is commanded, so the stall watchdog does not
+	// take the open circuit for a jammed drive (MONETN#85), and no move resumes by itself when the power comes back.
+	// A caller that repeats its command (MONET's close on errors) is served as soon as this is TRUE again.
+	drives_enabled			: BOOL := TRUE;
 
 	slow_open				: BOOL := FALSE;	// open at min_speed, ignoring all errors and other commands
 	slow_close				: BOOL := FALSE;	// close at min_speed, ignoring all errors and other commands
@@ -180,6 +184,11 @@ END_IF
 // A configuration error is not exempted: with invalid parameters the speed can wrap to the
 // opposite direction, slow mode included.
 IF config_error OR (state = E_RoofState.error AND NOT slow_open AND NOT slow_close) THEN
+	Stop();
+END_IF
+
+// drives without power: hold at 0, slow mode included
+IF NOT drives_enabled THEN
 	Stop();
 END_IF
 

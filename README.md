@@ -340,6 +340,7 @@ overridden by any consumer; not yet verified on the real roof):
 
 | Parameter | Default | Meaning |
 |---|---|---|
+| `drives_enabled` | `TRUE` | Also an input of `FB_RoofControl`: set `FALSE` while the safety circuit has cut the roof drives (E-stop, e.g. `NOT SafetyHandling.estop` in MONET's `MAIN`). Nothing is commanded then, so the stall watchdog does not latch an error, and a move does not resume by itself afterwards |
 | `stall_timeout` | `10 s` | Max. time a drive is driven without an accepted count. Must exceed the rotation period (0.6 s at `max_speed`, slower at `min_speed`) and the ~3 s until the first count after a start |
 | `overtravel_margin` | `10` | Counts beyond `min_position` / `max_position` before the move is stopped |
 

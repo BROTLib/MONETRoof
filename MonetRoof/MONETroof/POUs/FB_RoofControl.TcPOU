@@ -29,6 +29,9 @@ VAR_INPUT
 	// UPS failure: linked to the UPS input in the consumer projects (tsproj), not evaluated yet
 	ups_fail		AT%I*	: BOOL;
 	
+	// FALSE while the safety circuit has cut the roof drives (E-stop), see FB_Roof.drives_enabled
+	drives_enabled			: BOOL := TRUE;
+	
 	// telemetry interval
 	fTelemetryInterval		: TIME := T#5S;
 END_VAR
@@ -86,6 +89,7 @@ FOR i := 1 TO 2 DO
 		max_position 		:= max_positions[i],
 		max_position_diff 	:= max_position_diff,
 		limit_slowdown		:= limit_slowdown,
+		drives_enabled		:= drives_enabled,
 		comm 				:= fbComm
 	);
 END_FOR
